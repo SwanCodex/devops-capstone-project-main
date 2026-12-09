@@ -27,17 +27,18 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Set up Python 3.9
-        uses: actions/setup-python@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.11'
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          python -c "import nose, pathlib; p = pathlib.Path(nose.__file__).parent; [f.write_text(f.read_text().replace('collections.Callable', 'collections.abc.Callable')) for f in p.rglob('*.py')]"
 
       - name: Lint with flake8
         run: |
